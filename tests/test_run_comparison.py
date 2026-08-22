@@ -57,6 +57,24 @@ def test_compute_comparison_on_empty_audit_trail_returns_zeros(tmp_path):
     assert result.baseline_retry_attempts == 0
 
 
+def test_amounts_are_converted_from_paise_to_rupees_exactly_once(tmp_path):
+    # A single case worth 99900 paise = Rs 999.00, issuer_downtime + a real
+    # executed retry (probability 0.70) => Rs 699.30 recovered.
+    # Guards both failure modes: Rs 69,930.00 would mean paise were summed
+    # as if they were rupees (no conversion), Rs 6.99 would mean the
+    # conversion was applied twice.
+    db_path = str(tmp_path / "audit_test.db")
+    csv_path = str(tmp_path / "batch.csv")
+
+    _seed_case(db_path, "pay_A", amount=99900, cause="issuer_downtime", action="single_retry", execution_status="executed", reference_id="plink_A")
+    _write_true_causes_csv(csv_path, [("pay_A", "issuer_downtime")])
+
+    result = compute_comparison(db_path=db_path, csv_path=csv_path)
+
+    assert result.real_recovered_rupees == pytest.approx(699.30)
+    assert result.baseline_recovered_rupees == pytest.approx(699.30)
+
+
 def test_compute_comparison_math_across_three_cases(tmp_path):
     db_path = str(tmp_path / "audit_test.db")
     csv_path = str(tmp_path / "batch.csv")

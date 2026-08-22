@@ -9,6 +9,15 @@ counts every time this runs -- never hardcoded -- so it keeps working
 unchanged once the full 175-case batch has run.
 """
 
+import os
+import sys
+
+# Streamlit puts only this script's own directory (dashboard/) on sys.path --
+# never the repo root -- so `from src import ...` would fail under the
+# documented `streamlit run dashboard/app.py` command. Add the repo root
+# ourselves, before importing anything from src/ or metrics/.
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 import pandas as pd
 import streamlit as st
 
@@ -58,12 +67,12 @@ breakdown = (
     .reset_index()
     .rename(columns={"classification_cause": "cause"})
 )
-st.dataframe(breakdown, use_container_width=True)
+st.dataframe(breakdown, width='stretch')
 
 execution_status_breakdown = (
     audit_df.groupby("execution_status")["transaction_id"].count().rename("cases").reset_index()
 )
-st.dataframe(execution_status_breakdown, use_container_width=True)
+st.dataframe(execution_status_breakdown, width='stretch')
 
 # -- Searchable individual case audit trail --------------------------------
 

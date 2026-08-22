@@ -3,6 +3,7 @@ real data/audit.db is never touched by pytest.
 """
 
 import sqlite3
+from datetime import datetime, timezone
 
 from src import audit
 from src.classifier import ClassificationResult
@@ -55,6 +56,62 @@ def test_round_trip_record_then_retrieve(tmp_path):
     assert "immediate_retry" in trail
     assert "plink_ABC123" in trail
     assert _row_count(db_path, case["transaction_id"]) == 1
+
+
+# -- display formatting: paise -> rupees, epoch -> readable datetime -------
+
+def test_format_rupees_converts_paise_exactly_once():
+    # 99900 paise is Rs 999.00 -- not Rs 99,900 (no conversion) and not
+    # Rs 9.99 (double conversion).
+    assert audit.format_rupees(99900) == "₹999.00"
+    assert audit.format_rupees(999900) == "₹9,999.00"
+    assert audit.format_rupees(0) == "₹0.00"
+
+
+def test_format_rupees_handles_missing_amount():
+    assert audit.format_rupees(None) == "unknown amount"
+
+
+def test_format_timestamp_renders_readable_datetime():
+    epoch = int(datetime(2026, 8, 23, 14, 32, tzinfo=timezone.utc).timestamp())
+
+    assert audit.format_timestamp(epoch) == "23 Aug 2026, 14:32"
+
+
+def test_format_timestamp_handles_missing_timestamp():
+    assert audit.format_timestamp(None) == "unknown time"
+
+
+def test_audit_trail_shows_rupees_and_readable_dates_not_raw_values(tmp_path):
+    db_path = str(tmp_path / "audit_test.db")
+    failed_at = int(datetime(2026, 8, 23, 14, 32, tzinfo=timezone.utc).timestamp())
+    case = {
+        "transaction_id": "pay_test000000",
+        "customer_id": "cust_test0000",
+        "amount": 99900,  # paise
+        "currency": "INR",
+        "created_at": failed_at,
+    }
+    audit.record_classification(case, ClassificationResult(cause="otp_timeout", path="deterministic"), db_path=db_path)
+    audit.record_decision(
+        PolicyDecision(
+            transaction_id="pay_test000000",
+            cause="otp_timeout",
+            action="immediate_retry",
+            is_stop=False,
+            scheduled_at=failed_at,
+        ),
+        db_path=db_path,
+    )
+
+    trail = audit.get_audit_trail("pay_test000000", db_path=db_path)
+
+    assert "₹999.00" in trail
+    assert "23 Aug 2026, 14:32" in trail
+    # the raw stored forms must not leak into the narrative
+    assert "99900" not in trail
+    assert str(failed_at) not in trail
+    assert "paise" not in trail
 
 
 def test_get_audit_trail_missing_transaction_returns_message_not_exception(tmp_path):

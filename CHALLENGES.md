@@ -44,3 +44,24 @@ from memory on the last day. Newest entries at the bottom.
   Reverted to the direct Anthropic SDK call, which is simpler and more
   portable. Prompt and CAUSE:/REASONING: parsing were unchanged throughout
   — only the transport moved, then moved back.
+- Day 5: Manually read the dashboard's per-case detail view instead of
+  just trusting the green test suite, and found the narrative formatter
+  was printing raw database values: amounts as `99900 INR paise` instead
+  of `₹999.00`, and both "Failed at" and "scheduled for" as raw Unix epoch
+  integers (`1786425550`). Every test passed the whole time — nothing
+  asserted on what the string actually *said*, only that the pipeline ran.
+  Fixed with `format_rupees()`/`format_timestamp()` helpers in audit.py,
+  plus tests that assert the raw forms (`99900`, the epoch int, the word
+  "paise") do NOT appear in the rendered trail.
+- Day 5 (cont.): Audited the whole amount pipeline end-to-end while fixing
+  the above, since a paise/rupee mix-up would put the headline number off
+  by 100x. Result: the money math was already correct — amounts are stored
+  in paise (Razorpay's own unit, exactly as its API returns and expects
+  them) all the way through generator → CSV → executor → audit.db, and
+  converted to rupees exactly once per consumer, in
+  `metrics/run_comparison.py` and in the dashboard's cause breakdown.
+  Verified by hand-calculating all 9 real cases from raw paise and
+  matching the dashboard's ₹9,316.10 / ₹7,196.10 / ₹2,120.00 exactly.
+  Only the display was wrong, not the arithmetic. Added a regression test
+  pinning one known amount (99900 paise → ₹699.30 recovered at p=0.70) so
+  a future "no conversion" or "double conversion" bug fails loudly.

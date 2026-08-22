@@ -15,6 +15,7 @@ produces the committable, human-readable data/audit_trail.csv.
 import sqlite3
 import time
 from dataclasses import dataclass
+from datetime import datetime, timezone
 from typing import Optional
 
 DEFAULT_DB_PATH = "data/audit.db"
@@ -183,11 +184,35 @@ def has_been_executed(transaction_id, db_path=DEFAULT_DB_PATH):
     return row is not None and row[0] in TERMINAL_EXECUTION_STATUSES
 
 
+def format_rupees(amount_paise):
+    """Paise -> a display string like '₹999.00'.
+
+    The `amount` column is stored in paise (Razorpay's own unit, exactly as
+    the API returns and expects it) and is converted to rupees in exactly
+    one place per consumer -- here for display, and in
+    metrics/run_comparison.py for the ₹ totals. Never convert upstream of
+    those, or the numbers end up off by 100x.
+    """
+    if amount_paise is None:
+        return "unknown amount"
+    return f"₹{amount_paise / 100:,.2f}"
+
+
+def format_timestamp(epoch_seconds):
+    """Unix epoch (UTC) -> a readable string like '23 Aug 2026, 14:32'."""
+    if epoch_seconds is None:
+        return "unknown time"
+    dt = datetime.fromtimestamp(epoch_seconds, tz=timezone.utc)
+    return dt.strftime("%d %b %Y, %H:%M")
+
+
 _EXECUTION_DESCRIPTIONS = {
     "stopped": lambda row: f"STOPPED ({row['decision_stop_reason']})",
     "executed": lambda row: f"EXECUTED -- created Razorpay payment link {row['execution_reference_id']}.",
     "simulated": lambda row: "SIMULATED -- update-card notification would be sent (Razorpay has no notify-customer API).",
-    "scheduled": lambda row: f"SCHEDULED -- retry deferred to {row['decision_scheduled_at']}, not fired this run.",
+    "scheduled": lambda row: (
+        f"SCHEDULED -- retry deferred to {format_timestamp(row['decision_scheduled_at'])}, not fired this run."
+    ),
     "failed": lambda row: f"FAILED -- Razorpay error: {row['execution_error']}",
     "skipped_duplicate": lambda row: "SKIPPED -- duplicate execution attempt.",
 }
@@ -206,8 +231,8 @@ def get_audit_trail(transaction_id, db_path=DEFAULT_DB_PATH):
 
     lines = [
         f"Transaction {row['transaction_id']} "
-        f"(customer {row['customer_id']}, {row['amount']} {row['currency']} paise)",
-        f"Failed at {row['created_at']}.",
+        f"(customer {row['customer_id']}, {format_rupees(row['amount'])})",
+        f"Failed at {format_timestamp(row['created_at'])}.",
         "",
         f"Classification: {row['classification_cause']} ({row['classification_path']} path)",
     ]
@@ -215,7 +240,9 @@ def get_audit_trail(transaction_id, db_path=DEFAULT_DB_PATH):
         lines.append(f"  Reasoning: {row['classification_reasoning']}")
 
     lines.append("")
-    lines.append(f"Decision: {row['decision_action']}, scheduled for {row['decision_scheduled_at']}.")
+    lines.append(
+        f"Decision: {row['decision_action']}, scheduled for {format_timestamp(row['decision_scheduled_at'])}."
+    )
 
     lines.append("")
     describe = _EXECUTION_DESCRIPTIONS.get(row["execution_status"])
@@ -227,7 +254,7 @@ def get_audit_trail(transaction_id, db_path=DEFAULT_DB_PATH):
     if row["duplicate_skip_count"]:
         lines.append(
             f"\n{row['duplicate_skip_count']} duplicate execution attempt(s) suppressed, "
-            f"most recently at {row['last_duplicate_skip_at']}."
+            f"most recently at {format_timestamp(row['last_duplicate_skip_at'])}."
         )
 
     return "\n".join(lines)
