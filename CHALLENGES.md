@@ -12,3 +12,9 @@ from memory on the last day. Newest entries at the bottom.
 - Day 0: Project scaffolded, brief written. Nothing built yet.
 - Day 1: Folder structure, requirements.txt, .gitignore, and stub docs
   created. Synthetic batch generator (`data/generate_batch.py`) built.
+- Day 3: Quiet-hours guardrail (9pm-8am, no retry/contact) needs a
+  timezone to mean anything, but the synthetic batch only carries a UTC
+  `created_at` — no per-customer timezone field. Rather than fake one,
+  policy.py evaluates quiet hours in UTC and says so in a comment. Real
+  customer-local quiet hours would need a timezone per customer, which is
+  out of scope for this batch; flagged here instead of hidden in the code.

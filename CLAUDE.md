@@ -233,3 +233,15 @@ re-explain progress each morning.)_
   (verified: `payment_declined` and `payment_failed` each map to 2 true
   causes). Ran it: 175 cases at `data/synthetic_batch.csv`. Classifier not
   started yet — next up.
+- Day 2: Built `src/classifier.py` (hybrid: deterministic table + ambiguous-
+  reason disambiguation via error_description, Claude fallback for the rest)
+  and `tests/test_classifier.py` (20 tests). Verified deterministic layer
+  against the full 175-case batch: 0 mismatches, exactly the 22 true
+  `unknown` cases correctly punted to the LLM path.
+- Day 3: Built `src/policy.py` — pure deterministic cause->action table
+  (ACTION_TABLE) plus guardrails (max 3 attempts, one attempt/customer/day,
+  quiet hours 9pm-8am UTC, mandate_revoked unconditional override), all
+  checked before the cause table per CLAUDE.md's ordering. Raises loudly on
+  an unmapped cause instead of defaulting. `tests/test_policy.py`, 14 tests,
+  no mocking needed (no LLM in this file). Full suite: 34/34 passing.
+  Executor not started yet — next up.
