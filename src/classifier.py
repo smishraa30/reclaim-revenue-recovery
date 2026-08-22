@@ -9,10 +9,11 @@ output in data/synthetic_batch.csv, where `payment_declined` and
 
 Anything left over -- a reason we don't recognize at all, or an ambiguous
 reason whose description doesn't match any known disambiguator -- falls
-back to a single Claude API call. The LLM is only allowed to route into
-one of the five actionable causes (never "unknown" itself), per CLAUDE.md:
-"Route to nearest matching known policy; log LLM's reasoning in audit
-trail."
+back to a single Anthropic API call (ANTHROPIC_API_KEY from .env, cheap
+sonnet-tier model since this is a high-volume fallback path). The LLM is
+only allowed to route into one of the five actionable causes (never
+"unknown" itself), per CLAUDE.md: "Route to nearest matching known
+policy; log LLM's reasoning in audit trail."
 
 Every call to classify_case() returns which path was used and, for the
 LLM path, the model's reasoning text -- both are required by the audit
@@ -142,11 +143,17 @@ def _classify_with_llm(case, client=None):
 
         client = anthropic.Anthropic()
 
-    response = client.messages.create(
-        model=DEFAULT_MODEL,
-        max_tokens=300,
-        messages=[{"role": "user", "content": _build_prompt(case)}],
-    )
+    try:
+        response = client.messages.create(
+            model=DEFAULT_MODEL,
+            max_tokens=300,
+            messages=[{"role": "user", "content": _build_prompt(case)}],
+        )
+    except Exception as exc:
+        raise ValueError(
+            f"Anthropic API call failed classifying case {case.get('transaction_id')!r}: {exc}"
+        ) from exc
+
     text = response.content[0].text
     return _parse_llm_response(text)
 

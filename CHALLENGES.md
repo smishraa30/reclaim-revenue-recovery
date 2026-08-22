@@ -18,3 +18,29 @@ from memory on the last day. Newest entries at the bottom.
   policy.py evaluates quiet hours in UTC and says so in a comment. Real
   customer-local quiet hours would need a timezone per customer, which is
   out of scope for this batch; flagged here instead of hidden in the code.
+- Day 4: Ran the real 175-case batch and hit two live infra limits: the
+  Anthropic Console credit balance ran out mid-run (blocking every
+  unknown-cause LLM classification), and a Razorpay test-mode call got
+  `Too many requests` despite a 1s delay between real calls. Fixed the
+  rate limit by bumping the delay to 5s and adding backoff-retry in
+  executor.py (detects the rate limit by message text, since Razorpay's
+  SDK maps a 429 to a plain ServerError with no dedicated exception type).
+  Rather than pay for more Anthropic Console credits, swapped the
+  classifier's LLM fallback to shell out to the `claude` CLI instead of
+  the Anthropic Python SDK — reuses the existing Claude subscription
+  instead of separate API billing, same prompt and CAUSE:/REASONING:
+  parsing contract, only the transport changed. Also caught and fixed a
+  real idempotency bug this surfaced: `has_been_executed()` was treating
+  a `"failed"` row as done, which would have permanently blocked retry of
+  a transient failure (rate limit, network blip) on the next run.
+- Day 4 (cont.): The `claude` CLI detour didn't pan out and was reverted.
+  The idea was to avoid paying for separate Anthropic API billing by
+  routing the classifier's LLM fallback through the CLI instead. In
+  practice this account's CLI auth draws from the same Console credit
+  balance the direct API would have — the CLI returned "Credit balance is
+  too low" exactly as the API had. So there was no billing benefit at all,
+  and it added a real cost: anyone else running this repo would need the
+  Claude Code CLI installed and authenticated, not just an API key.
+  Reverted to the direct Anthropic SDK call, which is simpler and more
+  portable. Prompt and CAUSE:/REASONING: parsing were unchanged throughout
+  — only the transport moved, then moved back.

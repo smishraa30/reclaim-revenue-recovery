@@ -133,8 +133,10 @@ in the whole project — without it, "we recovered 41%" is just a vibe.
 
 - **Language:** Python 3.11+
 - **Data/batch processing:** pandas
-- **Classifier fallback:** Anthropic API (Claude), minimal calls, only for
-  the unknown-cause class
+- **Classifier fallback:** Anthropic API (Claude, sonnet-tier via
+  `ANTHROPIC_API_KEY`), minimal calls, only for the unknown-cause class.
+  A detour through the `claude` CLI was tried and reverted — see
+  CHALLENGES.md.
 - **Audit log:** SQLite — file-based, zero infra, easy for a judge to open
   and inspect directly
 - **Payment integration:** Razorpay Python SDK, test-mode keys only
@@ -245,3 +247,7 @@ re-explain progress each morning.)_
   an unmapped cause instead of defaulting. `tests/test_policy.py`, 14 tests,
   no mocking needed (no LLM in this file). Full suite: 34/34 passing.
   Executor not started yet — next up.
+
+TODO before final submission: add Console credits, run the full
+175-case batch end-to-end, re-run metrics/run_comparison.py and
+dashboard against complete data. Current numbers are partial (9/175).

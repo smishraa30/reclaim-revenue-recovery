@@ -126,6 +126,39 @@ def test_llm_response_reasoning_is_preserved_verbatim():
     assert result.reasoning == "Risk block pattern most closely resembles a revoked standing instruction."
 
 
+def test_llm_called_with_prompt_and_model():
+    case = _case("payment_error", "Transaction declined by acquiring bank.")
+    captured = {}
+
+    def _create(**kwargs):
+        captured.update(kwargs)
+        return types.SimpleNamespace(
+            content=[types.SimpleNamespace(text="CAUSE: issuer_downtime\nREASONING: fine.")]
+        )
+
+    client = types.SimpleNamespace(messages=types.SimpleNamespace(create=_create))
+
+    classify_case(case, client=client)
+
+    assert captured["model"]
+    assert captured["messages"][0]["role"] == "user"
+    assert "payment_error" in captured["messages"][0]["content"]
+
+
+# -- API failure: raise loudly, don't swallow ------------------------------
+
+def test_api_error_raises():
+    case = _case("payment_error", "Transaction declined by acquiring bank.")
+
+    def _boom(**kwargs):
+        raise RuntimeError("credit balance too low")
+
+    client = types.SimpleNamespace(messages=types.SimpleNamespace(create=_boom))
+
+    with pytest.raises(ValueError):
+        classify_case(case, client=client)
+
+
 # -- response parsing edge cases -------------------------------------------
 
 def test_parse_llm_response_is_case_and_spacing_tolerant():

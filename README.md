@@ -31,6 +31,10 @@ RAZORPAY_KEY_SECRET=...
 ANTHROPIC_API_KEY=...
 ```
 
+See `.env.example`. `ANTHROPIC_API_KEY` is used only by the classifier's
+LLM fallback (the unknown-cause class) — the deterministic path needs no
+API key at all.
+
 ## Generate the synthetic batch
 
 ```bash
