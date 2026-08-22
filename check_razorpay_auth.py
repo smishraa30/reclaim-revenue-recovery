@@ -1,10 +1,18 @@
-"""Standalone preflight: verify RAZORPAY_KEY_ID/RAZORPAY_KEY_SECRET load from
-.env and authenticate against Razorpay's real test-mode API. Run manually:
+"""Preflight credential check for the Razorpay test-mode API.
+
+Verifies that RAZORPAY_KEY_ID / RAZORPAY_KEY_SECRET load from .env and
+actually authenticate, using the lightest read-only call available against
+the same resource src/executor.py depends on (Payment Links). Refuses to
+run against a key that doesn't look like a test-mode key.
+
+Run this before a batch run, or any time credentials change:
 
     python check_razorpay_auth.py
 
-STOP and report if this fails -- do not proceed to build executor.py against
-credentials that haven't been proven to work.
+Exits 0 and prints "OK: ..." on success; exits 1 and prints "FAIL: ..."
+otherwise. If it fails, fix the credentials before running
+`python -m src.run_batch` -- the batch will otherwise fail case by case
+against the live API.
 """
 
 import os

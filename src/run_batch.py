@@ -50,7 +50,15 @@ def run(csv_path=CSV_PATH, db_path=audit.DEFAULT_DB_PATH):
         classification = classify_case(case)
         audit.record_classification(case, classification, db_path=db_path)
 
-        decision = decide(case, classification)
+        # Real prior-charge history for this customer, so the
+        # one-charge-per-customer-per-day guardrail actually has something to
+        # check. Passing nothing here would silently make that guardrail a
+        # permanent no-op.
+        attempt_history = audit.get_customer_attempt_history(
+            case["customer_id"], db_path=db_path, exclude_transaction_id=transaction_id
+        )
+
+        decision = decide(case, classification, attempt_history=attempt_history)
         audit.record_decision(decision, db_path=db_path)
 
         result = execute(case, classification, decision, db_path=db_path)

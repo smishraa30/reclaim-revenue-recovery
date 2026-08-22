@@ -175,6 +175,55 @@ def record_execution(result, db_path=DEFAULT_DB_PATH):
         )
 
 
+# What counts as a "charge attempt" for the one-per-customer-per-day
+# guardrail. CLAUDE.md's wording is "max one *charge* attempt per customer
+# per day (mirrors real UPI Autopay constraint)" -- so this is deliberately
+# narrower than "any action we took":
+#
+#   - single_retry / immediate_retry ARE charge attempts: they create a real
+#     Razorpay payment link, i.e. an actual attempt to take money.
+#   - send_update_card_link is NOT: it's a notification (and a simulated one
+#     at that -- Razorpay has no notify endpoint). Asking a customer to
+#     update their card never touches the rails, so counting it would
+#     wrongly block a genuine charge the same day.
+#   - delay_retry is NOT: it is only ever scheduled, never fired (see
+#     executor.py), so no charge reaches anyone.
+#   - stop is NOT: by definition nothing happened.
+#
+# Only execution_status == "executed" counts, not "failed". A failed call
+# errored before a payment link existed (e.g. the rate limit we hit on
+# Day 4), so no charge reached the customer -- and counting it would
+# contradict the deliberate decision that transient failures stay
+# retryable (see TERMINAL_EXECUTION_STATUSES above).
+CHARGE_ATTEMPT_ACTIONS = ("single_retry", "immediate_retry")
+
+
+def get_customer_attempt_history(customer_id, db_path=DEFAULT_DB_PATH, exclude_transaction_id=None):
+    """Business-time timestamps of prior real charge attempts for a customer.
+
+    Returns `created_at` values (not `executed_at`) because policy.decide()
+    compares this history against the *case's* business timestamp, not
+    wall-clock time -- mixing the two would compare unrelated clocks.
+
+    `exclude_transaction_id` keeps a case from blocking itself when it is
+    re-evaluated.
+    """
+    placeholders = ",".join("?" for _ in CHARGE_ATTEMPT_ACTIONS)
+    sql = (
+        "SELECT created_at FROM audit_log "
+        f"WHERE customer_id = ? AND decision_action IN ({placeholders}) "
+        "AND execution_status = 'executed' AND created_at IS NOT NULL"
+    )
+    params = [customer_id, *CHARGE_ATTEMPT_ACTIONS]
+
+    if exclude_transaction_id is not None:
+        sql += " AND transaction_id != ?"
+        params.append(exclude_transaction_id)
+
+    with _connect(db_path) as conn:
+        return [row[0] for row in conn.execute(sql, params)]
+
+
 def has_been_executed(transaction_id, db_path=DEFAULT_DB_PATH):
     with _connect(db_path) as conn:
         row = conn.execute(

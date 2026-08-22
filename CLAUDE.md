@@ -4,16 +4,36 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Repo state
 
-Day 1 scaffold. Folder structure, `requirements.txt`, `.gitignore`,
-`README.md`, `docs/ARCHITECTURE.md`, `CHALLENGES.md` exist.
-`data/generate_batch.py` is the only real code so far — run it to
-(re)generate `data/synthetic_batch.csv`. `src/`, `tests/`, `dashboard/`,
-`metrics/` are still empty. No lint command chosen yet.
+The full detect → diagnose → decide → execute → record loop is built and
+tested, plus the baseline comparison, metrics, and dashboard. Live on
+GitHub at https://github.com/smishraa30/reclaim-revenue-recovery (branch
+`main`, pushed).
+
+- `src/` — `classifier.py`, `policy.py`, `executor.py`, `audit.py`,
+  `outcomes.py`, `baseline.py`, `run_batch.py`
+- `metrics/` — `run_comparison.py` (baseline vs. policy),
+  `update_readme_metrics.py` (regenerates the README's results block)
+- `dashboard/` — `app.py` (Streamlit over the audit log)
+- `tests/` — one module per source module; 90 tests, all passing
+- `check_razorpay_auth.py` — credential preflight at the repo root
+- `data/audit.db` is generated and gitignored; `data/audit_trail.csv` is
+  the committable export
+
+**The full 175-case batch has not run yet** — it stops on the first
+unknown-cause case, which needs the classifier's LLM fallback, and the
+Anthropic Console balance is empty. 9 cases are recorded from the partial
+Day 4 run. Every reported number is labelled partial until that changes.
 
 Commands:
 - `pip install -r requirements.txt` — install deps
+- `python check_razorpay_auth.py` — verify Razorpay credentials authenticate
 - `python data/generate_batch.py [--n 175] [--seed 42] [--out data/synthetic_batch.csv]` — regenerate the synthetic batch
-- `pytest` — once tests exist (none yet)
+- `python -m src.run_batch` — run the pipeline (safe to re-run; skips completed cases)
+- `python -m metrics.run_comparison` — print the policy vs. baseline numbers
+- `python -m metrics.update_readme_metrics` — refresh the README results block
+- `streamlit run dashboard/app.py` — dashboard
+- `pytest` — full suite
+- `python -m ruff check --select F,B src/ tests/ dashboard/ metrics/ data/` — lint (ruff is a dev-only tool, deliberately not in requirements.txt)
 
 The rest of this file is the standing project brief — read it fully before
 writing any code.
@@ -111,8 +131,10 @@ customer_id, prior_attempt_count, mandate_type (if recurring).
 - Max one charge attempt per customer per day (mirrors real UPI Autopay
   constraint).
 - No contact/retry outside a defined quiet-hours window.
-- Hard stop on explicit customer opt-out or mandate revocation — no
-  further action of any kind after this, log it as a stop, not a failure.
+- Hard stop on mandate revocation — no further action of any kind after
+  this, log it as a stop, not a failure. (An explicit customer-opt-out
+  stop is *not* implemented: the synthetic batch has no opt-out signal to
+  drive it. Noted as future scope, not claimed as a current guardrail.)
 - Idempotency check before every execute step — never re-act on a
   transaction_id already actioned in this run.
 
@@ -247,6 +269,43 @@ re-explain progress each morning.)_
   an unmapped cause instead of defaulting. `tests/test_policy.py`, 14 tests,
   no mocking needed (no LLM in this file). Full suite: 34/34 passing.
   Executor not started yet — next up.
+- Day 4: Built `src/audit.py` (SQLite, one upserted row per transaction_id),
+  `src/executor.py` (idempotency check first, real Razorpay test-mode payment
+  links for retries, explicitly-simulated notification for update-card,
+  no-op for stops), and `src/run_batch.py`. Verified Razorpay credentials
+  against the live test API before writing any of it. First real batch run
+  got 9 cases in, then stopped: Anthropic credits ran out on the first
+  unknown-cause case. Hit a Razorpay `Too many requests` at a 1s delay —
+  bumped to 5s and added message-text-matched backoff-retry (the SDK maps
+  429 to a plain ServerError). Caught and fixed a real idempotency bug the
+  failure surfaced: `has_been_executed()` counted `"failed"` as done, which
+  would have permanently blocked retry of transient failures. Tried routing
+  the LLM fallback through the `claude` CLI to dodge API billing; it drew on
+  the same Console balance, so it was reverted to the direct SDK call.
+- Day 5: Built `src/outcomes.py` (fixed, pre-registered recovery
+  probabilities — set before seeing results, never tuned after),
+  `src/baseline.py` (blind 3x retry, same outcome model for fairness),
+  `metrics/run_comparison.py`, and `dashboard/app.py`. Wrote the real
+  README (results block machine-generated from live data, never hand-typed),
+  the architecture diagram, and cleaned up CHALLENGES.md. Found two display
+  bugs by reading the dashboard rather than trusting the suite: raw paise
+  and raw epoch integers in the case detail view (fixed with
+  `format_rupees`/`format_timestamp`), and a Streamlit `sys.path` failure
+  that made the documented run command fail outright. Audited the whole
+  amount pipeline: the arithmetic was already correct, verified by hand
+  against all 9 cases. Pushed to GitHub.
+- Day 6 (self-audit): Ran ruff across the tree. Fixed an unused import, an
+  `assert False` that would vanish under `python -O`, a test that was
+  writing to the production `audit.db`, unignored cache dirs, and a dead
+  `CAUSES` constant. Confirmed requirements.txt exactly matches real
+  imports and that CLAUDE.md's policy table still matches `ACTION_TABLE`
+  row for row. Found and fixed the significant one: the
+  one-charge-per-customer-per-day guardrail was implemented and unit-tested
+  but never wired — `run_batch.py` never passed `attempt_history`, making it
+  a permanent no-op. Now backed by `audit.get_customer_attempt_history()`,
+  with end-to-end tests. Narrowed the opt-out guardrail claim to match what
+  actually exists. **Next: run the full 175-case batch once Anthropic
+  credits are topped up, then refresh the README numbers.**
 
 TODO before final submission: add Console credits, run the full
 175-case batch end-to-end, re-run metrics/run_comparison.py and

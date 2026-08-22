@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 import pytest
 
 from src.classifier import ClassificationResult
-from src.policy import MAX_TOTAL_ATTEMPTS, PolicyDecision, decide
+from src.policy import MAX_TOTAL_ATTEMPTS, decide
 
 # Fixed UTC noon reference instant -- outside quiet hours (9pm-8am) so
 # cause-table tests aren't accidentally affected by the quiet-hours guardrail.

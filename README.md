@@ -125,6 +125,10 @@ Stated plainly rather than glossed over:
   attempts, one charge per customer per day, quiet hours) loosely mirror
   NPCI/RBI e-mandate rules. This is a simulation of those constraints, not
   a claim of regulatory compliance.
+- **Customer opt-out is not implemented.** Mandate revocation is a hard
+  stop and is fully enforced, but there is no explicit opt-out signal in
+  the synthetic batch to drive an opt-out stop, so that half of the rule is
+  future scope rather than a working guardrail.
 - **`delay_retry` is scheduled, never fired.** Insufficient-funds cases are
   logged with a future retry time; actually firing it needs scheduler
   infrastructure that is out of scope here. It is credited ₹0 recovery in

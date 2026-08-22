@@ -26,15 +26,9 @@ import random
 import string
 from datetime import datetime, timedelta, timezone
 
-CAUSES = [
-    "insufficient_funds",
-    "issuer_downtime",
-    "expired_card",
-    "otp_timeout",
-    "mandate_revoked",
-    "unknown",
-]
-
+# The six root-cause classes, with their sampling weights. (This dict's keys
+# are the authoritative list of causes for the generator -- there is no
+# separate CAUSES list to keep in sync with it.)
 # Roughly even distribution, unknown slightly rarer (it's the LLM-fallback
 # tail, not the common case) and insufficient_funds slightly more common
 # (it's the most common real-world subscription decline).

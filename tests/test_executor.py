@@ -5,6 +5,8 @@ must not hit the API is tested with a client that fails loudly if called.
 import sqlite3
 import types
 
+import pytest
+
 from src import audit
 from src.classifier import ClassificationResult
 from src.executor import execute
@@ -126,14 +128,12 @@ def test_delay_retry_is_scheduled_not_executed(tmp_path):
 
 # -- unmapped action raises instead of defaulting ----------------------------
 
-def test_unmapped_action_raises():
+def test_unmapped_action_raises(tmp_path):
+    db_path = str(tmp_path / "audit_test.db")
     decision = _decision(action="do_something_unspecified")
 
-    try:
-        execute(_case(), _classification("otp_timeout"), decision, client=_unreachable_client())
-        assert False, "expected ValueError"
-    except ValueError:
-        pass
+    with pytest.raises(ValueError):
+        execute(_case(), _classification("otp_timeout"), decision, client=_unreachable_client(), db_path=db_path)
 
 
 # -- rate-limit backoff-retry -------------------------------------------
