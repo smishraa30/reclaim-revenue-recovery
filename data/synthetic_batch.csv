@@ -1,0 +1,176 @@
+transaction_id,customer_id,amount,currency,created_at,payment_method,mandate_type,prior_attempt_count,error_code,error_reason,error_description,true_cause
+pay_igTHKbfoLISRAB,cust_r1VjArnVgx,99900,INR,1786425550,upi,upi_autopay,1,BAD_REQUEST_ERROR,payment_declined,Transaction declined during authentication.,otp_timeout
+pay_sM2wleOV911xCZ,cust_kwPRQeNHpC,999900,INR,1786651971,upi,upi_autopay,0,BAD_REQUEST_ERROR,authentication_failed,3D secure authentication was not completed in time.,otp_timeout
+pay_Xye4JSnE2NiiUH,cust_UAKw9iEU1j,19900,INR,1786908588,upi,upi_autopay,0,GATEWAY_ERROR,issuer_unavailable,Issuing bank server is not responding. Please try again after some time.,issuer_downtime
+pay_Qh2UVvsjaSS8VF,cust_gM0Fmxk754,19900,INR,1785738385,netbanking,emandate_nach,0,SERVER_ERROR,gateway_timeout,The request to the issuer timed out.,issuer_downtime
+pay_oJeTY8HhO6kGL7,cust_5UQSyPx3Bp,19900,INR,1787208949,upi,upi_autopay,0,SERVER_ERROR,gateway_timeout,The request to the issuer timed out.,issuer_downtime
+pay_41eoPni6JDWYlg,cust_AACTP9gyv1,29900,INR,1786790692,upi,upi_autopay,0,BAD_REQUEST_ERROR,payment_declined,Transaction declined during authentication.,otp_timeout
+pay_Y1gOHafUozD13k,cust_ay5WrRTWPE,499900,INR,1786866263,upi,upi_autopay,0,BAD_REQUEST_ERROR,card_expired,The card has expired.,expired_card
+pay_F0j7elKPoh3pKM,cust_zKG5mSoyPs,499900,INR,1786546617,upi,upi_autopay,1,BAD_REQUEST_ERROR,card_expired,The card has expired.,expired_card
+pay_iveprBHs8YGPI5,cust_g2q3UjrnvQ,149900,INR,1785054295,netbanking,emandate_nach,0,BAD_REQUEST_ERROR,card_verification_failed,Card verification failed.,expired_card
+pay_Zcui8kBRIg6Qjc,cust_wIAcw58cwQ,299900,INR,1785591277,upi,upi_autopay,0,SERVER_ERROR,payment_error,Transaction declined by acquiring bank. Contact your bank for more details.,unknown
+pay_8Y2bTu5X1YqWg2,cust_1nYCsXoblu,49900,INR,1785074889,upi,upi_autopay,0,GATEWAY_ERROR,unmapped_decline,"NPCI_RESP_CODE_ZM: transaction not permitted, reason unspecified.",unknown
+pay_2qJ8cKvWB9h3lc,cust_BGYQ6TmA65,29900,INR,1785737672,upi,upi_autopay,0,BAD_REQUEST_ERROR,card_expired,The card has expired.,expired_card
+pay_uRIlPxUkJzZsnW,cust_LtBPFX7TOr,299900,INR,1785529085,netbanking,emandate_nach,0,BAD_REQUEST_ERROR,risk_check_failed,Payment blocked by risk engine. Escalate to manual review.,unknown
+pay_nmbpD0ezNmREpO,cust_aUVgAk7Gdp,149900,INR,1785072498,netbanking,emandate_nach,1,GATEWAY_ERROR,unmapped_decline,"NPCI_RESP_CODE_ZM: transaction not permitted, reason unspecified.",unknown
+pay_A4Bj1BU0rWEoBS,cust_ou3ejxjnzu,999900,INR,1786161253,card,card_mandate,1,BAD_REQUEST_ERROR,authentication_failed,3D secure authentication was not completed in time.,otp_timeout
+pay_D6sy3ZHTX3EqEy,cust_PXS058H4KP,299900,INR,1787171418,netbanking,emandate_nach,1,GATEWAY_ERROR,issuer_unavailable,Issuing bank server is not responding. Please try again after some time.,issuer_downtime
+pay_uVxUZpfbH9vOWO,cust_U6mbjhPInR,499900,INR,1785304008,upi,upi_autopay,1,BAD_REQUEST_ERROR,insufficient_funds,Payment failed due to insufficient balance in the customer's account.,insufficient_funds
+pay_J5J4x6mKZpRsQX,cust_XJcHPeOaAE,29900,INR,1786252589,card,card_mandate,1,BAD_REQUEST_ERROR,payment_failed,The recurring payment instruction is no longer active.,mandate_revoked
+pay_WCZKtp5rBUJPuE,cust_uEvqrK2IGl,999900,INR,1786728655,netbanking,emandate_nach,0,BAD_REQUEST_ERROR,authentication_failed,3D secure authentication was not completed in time.,otp_timeout
+pay_fnQsKDGAUuRqph,cust_lhHVlnES8G,19900,INR,1786626254,card,card_mandate,0,SERVER_ERROR,gateway_timeout,The request to the issuer timed out.,issuer_downtime
+pay_8IRh1E2JDBld6D,cust_YyeNdjIs9h,19900,INR,1785295128,card,card_mandate,1,GATEWAY_ERROR,issuer_unavailable,Issuing bank server is not responding. Please try again after some time.,issuer_downtime
+pay_19sMLT6mnOjkea,cust_BKsoRRCQ5W,149900,INR,1785622475,card,card_mandate,2,BAD_REQUEST_ERROR,insufficient_funds,Payment failed due to insufficient balance in the customer's account.,insufficient_funds
+pay_ektUJrhQR6FEec,cust_Atpf7ZJ69P,49900,INR,1786661678,card,card_mandate,1,BAD_REQUEST_ERROR,card_expired,The card has expired.,expired_card
+pay_NEfvuP1uRr6YIC,cust_tu8zF9OHzl,299900,INR,1786396135,upi,upi_autopay,1,BAD_REQUEST_ERROR,card_expired,The card has expired.,expired_card
+pay_2EbNXStazn0h6O,cust_j5sRzDDCil,499900,INR,1785715770,card,card_mandate,0,BAD_REQUEST_ERROR,mandate_cancelled,The e-mandate/UPI Autopay has been cancelled by the customer.,mandate_revoked
+pay_qaTZJO1BEuVx51,cust_8ox1ztD4x9,999900,INR,1785185275,card,card_mandate,2,BAD_REQUEST_ERROR,insufficient_funds,Payment failed due to insufficient balance in the customer's account.,insufficient_funds
+pay_g4ai18eWqMyeuP,cust_H7M3EHMoQr,499900,INR,1786729919,upi,upi_autopay,2,BAD_REQUEST_ERROR,insufficient_funds,Payment failed due to insufficient balance in the customer's account.,insufficient_funds
+pay_R4cXsxjGJXke1M,cust_o4iCppaX3Q,49900,INR,1786976944,card,card_mandate,2,BAD_REQUEST_ERROR,mandate_cancelled,The e-mandate/UPI Autopay has been cancelled by the customer.,mandate_revoked
+pay_mxDoJJ9s8OrJQU,cust_dLE4rXLvNM,149900,INR,1785517664,card,card_mandate,1,SERVER_ERROR,gateway_timeout,The request to the issuer timed out.,issuer_downtime
+pay_cwi4uzmW2wFqk4,cust_67s1XDeUnP,499900,INR,1785556955,card,card_mandate,0,BAD_REQUEST_ERROR,payment_declined,Transaction declined by issuing bank.,insufficient_funds
+pay_CPPKY6gob2I4nd,cust_Z4szi6sEg3,29900,INR,1787027283,netbanking,emandate_nach,1,BAD_REQUEST_ERROR,insufficient_funds,Payment failed due to insufficient balance in the customer's account.,insufficient_funds
+pay_2OZM6rQnBow8w3,cust_Ndr86ZfnN8,49900,INR,1787294538,netbanking,emandate_nach,1,BAD_REQUEST_ERROR,mandate_revoked_by_customer,Customer revoked the standing instruction prior to this charge attempt.,mandate_revoked
+pay_YoWWKr99HXg1iw,cust_WKaqhAhdBw,99900,INR,1785850134,netbanking,emandate_nach,0,BAD_REQUEST_ERROR,insufficient_funds,Payment failed due to insufficient balance in the customer's account.,insufficient_funds
+pay_dDyQE4efLerNHu,cust_9GCLgR0OVS,19900,INR,1786850910,card,card_mandate,0,BAD_REQUEST_ERROR,authentication_failed,3D secure authentication was not completed in time.,otp_timeout
+pay_ttp7QDffAUxid7,cust_IPz26A4drt,29900,INR,1787091913,netbanking,emandate_nach,0,SERVER_ERROR,gateway_timeout,The request to the issuer timed out.,issuer_downtime
+pay_hroAIVMPILOQbq,cust_V5vliOeT8f,199900,INR,1786012380,netbanking,emandate_nach,0,BAD_REQUEST_ERROR,card_expired,The card has expired.,expired_card
+pay_2jUdfBALznFvgQ,cust_KGtn9dm6VV,29900,INR,1786603826,netbanking,emandate_nach,0,BAD_REQUEST_ERROR,insufficient_funds,Payment failed due to insufficient balance in the customer's account.,insufficient_funds
+pay_ZXe1cb51JJRzhb,cust_uXMZ5f0pKG,999900,INR,1786345805,netbanking,emandate_nach,0,BAD_REQUEST_ERROR,card_verification_failed,Card verification failed.,expired_card
+pay_mWv7OjgpkjVe6M,cust_CIJQ2N9u8t,999900,INR,1786199218,netbanking,emandate_nach,1,BAD_REQUEST_ERROR,payment_failed,The recurring payment instruction is no longer active.,mandate_revoked
+pay_tCdZe11MFCIX3B,cust_YOtDjdg3vS,29900,INR,1785962784,netbanking,emandate_nach,0,BAD_REQUEST_ERROR,mandate_revoked_by_customer,Customer revoked the standing instruction prior to this charge attempt.,mandate_revoked
+pay_4yWQdNuuIxp07L,cust_jfP4tOPhRf,199900,INR,1785903336,card,card_mandate,0,BAD_REQUEST_ERROR,card_expired,The card has expired.,expired_card
+pay_Fbt6vVl9jsWFHT,cust_GP2MLjlQM3,299900,INR,1785380100,netbanking,emandate_nach,0,BAD_REQUEST_ERROR,insufficient_funds,Payment failed due to insufficient balance in the customer's account.,insufficient_funds
+pay_oo7W4mQJBVWFzk,cust_mL2dDx5SFh,499900,INR,1787225998,netbanking,emandate_nach,2,BAD_REQUEST_ERROR,authentication_failed,3D secure authentication was not completed in time.,otp_timeout
+pay_5zyxxfntgSujc4,cust_DZVDM4bnj6,199900,INR,1785717019,card,card_mandate,1,BAD_REQUEST_ERROR,insufficient_funds,Payment failed due to insufficient balance in the customer's account.,insufficient_funds
+pay_dZEHNJSsavJlPG,cust_w7HWFb2cxx,499900,INR,1785429276,card,card_mandate,0,BAD_REQUEST_ERROR,payment_declined,Transaction declined by issuing bank.,insufficient_funds
+pay_ivuNZQ8DliS6cm,cust_X2ttyYDcOr,199900,INR,1785078105,netbanking,emandate_nach,0,GATEWAY_ERROR,issuer_unavailable,Issuing bank server is not responding. Please try again after some time.,issuer_downtime
+pay_3x8EE5GXTeLYHt,cust_eOtLAQvc1v,499900,INR,1786263396,netbanking,emandate_nach,2,BAD_REQUEST_ERROR,insufficient_funds,Payment failed due to insufficient balance in the customer's account.,insufficient_funds
+pay_7iLWceWwxJLQ6x,cust_VJGyOphTEx,49900,INR,1785937237,netbanking,emandate_nach,0,BAD_REQUEST_ERROR,insufficient_funds,Payment failed due to insufficient balance in the customer's account.,insufficient_funds
+pay_miekS9Y79PRIss,cust_jRRkwn9XoE,499900,INR,1786404063,netbanking,emandate_nach,0,BAD_REQUEST_ERROR,card_expired,The card has expired.,expired_card
+pay_eySDzzJhteCGhZ,cust_IKViF1ZGsk,29900,INR,1784832184,netbanking,emandate_nach,2,GATEWAY_ERROR,unmapped_decline,"NPCI_RESP_CODE_ZM: transaction not permitted, reason unspecified.",unknown
+pay_NIhsHFk6jOSL0I,cust_ZbcNJOVzNE,99900,INR,1785627525,card,card_mandate,2,BAD_REQUEST_ERROR,card_expired,The card has expired.,expired_card
+pay_edBEmLtST18iwI,cust_tCqpgrxMp1,499900,INR,1786946270,card,card_mandate,1,BAD_REQUEST_ERROR,card_expired,The card has expired.,expired_card
+pay_EfyCoKdrL0Prag,cust_iqwzcdIwrx,149900,INR,1786145974,card,card_mandate,2,BAD_REQUEST_ERROR,insufficient_funds,Payment failed due to insufficient balance in the customer's account.,insufficient_funds
+pay_Xv6UmFFciuDCLF,cust_uMk9TsuZHR,199900,INR,1786583125,card,card_mandate,0,BAD_REQUEST_ERROR,payment_declined,Transaction declined during authentication.,otp_timeout
+pay_LqO8JodDGSWxYp,cust_JRlBzzmFLD,19900,INR,1784999483,netbanking,emandate_nach,1,BAD_REQUEST_ERROR,authentication_failed,3D secure authentication was not completed in time.,otp_timeout
+pay_tk4vvVSNQLlpIn,cust_8srmRtv5Xq,299900,INR,1787091232,netbanking,emandate_nach,0,BAD_REQUEST_ERROR,card_expired,The card has expired.,expired_card
+pay_c7e5OUnZqIqgTo,cust_d4noguDQi7,149900,INR,1784892645,upi,upi_autopay,2,BAD_REQUEST_ERROR,risk_check_failed,Payment blocked by risk engine. Escalate to manual review.,unknown
+pay_UrrdVOoT0c5zZ5,cust_cZWlU2rcsL,99900,INR,1784875137,netbanking,emandate_nach,2,SERVER_ERROR,acquirer_error,Do not honour (code 05) -- no further detail provided by acquirer.,unknown
+pay_qYuTOSausPlLNz,cust_Auyf8D6axB,499900,INR,1786689469,netbanking,emandate_nach,1,BAD_REQUEST_ERROR,card_expired,The card has expired.,expired_card
+pay_CjQ53VQN6wn7DC,cust_9xR4UXZVQK,29900,INR,1785248638,upi,upi_autopay,0,BAD_REQUEST_ERROR,insufficient_funds,Payment failed due to insufficient balance in the customer's account.,insufficient_funds
+pay_3mHk0BQSE3Bdiz,cust_IIPtbpaneA,999900,INR,1785507803,upi,upi_autopay,2,GATEWAY_ERROR,issuer_unavailable,Issuing bank server is not responding. Please try again after some time.,issuer_downtime
+pay_liNT7x3B4xe72i,cust_1h9yh8ZU8C,299900,INR,1785367792,card,card_mandate,0,BAD_REQUEST_ERROR,insufficient_funds,Payment failed due to insufficient balance in the customer's account.,insufficient_funds
+pay_6SgYzV2amgcLRd,cust_Tyon1dFrYT,99900,INR,1786486717,card,card_mandate,1,BAD_REQUEST_ERROR,insufficient_funds,Payment failed due to insufficient balance in the customer's account.,insufficient_funds
+pay_nsd624MAE86PWt,cust_zjxUD0sRX4,999900,INR,1785900651,netbanking,emandate_nach,0,GATEWAY_ERROR,issuer_unavailable,Issuing bank server is not responding. Please try again after some time.,issuer_downtime
+pay_50fSlqPL2lVSID,cust_1u7a67h9Dp,29900,INR,1785696241,netbanking,emandate_nach,2,SERVER_ERROR,gateway_timeout,The request to the issuer timed out.,issuer_downtime
+pay_Otw2CXSVtmtc1T,cust_bIKSsmoJpI,999900,INR,1784748970,card,card_mandate,1,BAD_REQUEST_ERROR,card_expired,The card has expired.,expired_card
+pay_TviHl397G0eYda,cust_iNejnCdN54,49900,INR,1785549386,card,card_mandate,0,BAD_REQUEST_ERROR,card_expired,The card has expired.,expired_card
+pay_bYPX4gfjlGYqyx,cust_zJ9oQ0O1Vf,149900,INR,1786335716,netbanking,emandate_nach,0,BAD_REQUEST_ERROR,card_verification_failed,Card verification failed.,expired_card
+pay_J1fGcn13Dce53I,cust_c5t7KUSyek,199900,INR,1786745012,card,card_mandate,0,BAD_REQUEST_ERROR,insufficient_funds,Payment failed due to insufficient balance in the customer's account.,insufficient_funds
+pay_XQeUvgoeLMK8uN,cust_WBoIxlKxVs,49900,INR,1786733601,card,card_mandate,0,BAD_REQUEST_ERROR,risk_check_failed,Payment blocked by risk engine. Escalate to manual review.,unknown
+pay_tgatwqilBIzbvf,cust_Luxsyf348J,299900,INR,1786908796,netbanking,emandate_nach,0,GATEWAY_ERROR,issuer_unavailable,Issuing bank server is not responding. Please try again after some time.,issuer_downtime
+pay_rsWw6SEMCiay0x,cust_1BAZOKsLRD,299900,INR,1786941428,upi,upi_autopay,1,GATEWAY_ERROR,issuer_unavailable,Issuing bank server is not responding. Please try again after some time.,issuer_downtime
+pay_rWw5m9lVbT6mXZ,cust_e0XPispjAx,299900,INR,1786138009,card,card_mandate,0,BAD_REQUEST_ERROR,otp_timeout,OTP validation timed out.,otp_timeout
+pay_Xw3HNfVOwOc8Qy,cust_U7AaqFGJJB,19900,INR,1786327663,netbanking,emandate_nach,0,BAD_REQUEST_ERROR,card_expired,The card has expired.,expired_card
+pay_s5fZTvvWGvgSCe,cust_cSbvgX5TFI,29900,INR,1786490997,card,card_mandate,0,BAD_REQUEST_ERROR,card_expired,The card has expired.,expired_card
+pay_T2BAanrRXJXHwm,cust_hPE7tyyhvC,19900,INR,1786907495,card,card_mandate,0,BAD_REQUEST_ERROR,card_expired,The card has expired.,expired_card
+pay_ohxiyKJAEH45kk,cust_rl0M17EmxI,29900,INR,1785634243,card,card_mandate,0,BAD_REQUEST_ERROR,payment_declined,Transaction declined during authentication.,otp_timeout
+pay_XncnrWJVEFJqH9,cust_HUVBnATOp2,19900,INR,1787280064,upi,upi_autopay,1,BAD_REQUEST_ERROR,otp_timeout,OTP validation timed out.,otp_timeout
+pay_YKvSNkimmdvrHu,cust_Rrq19Qf7W4,99900,INR,1786654122,upi,upi_autopay,1,BAD_REQUEST_ERROR,insufficient_funds,Payment failed due to insufficient balance in the customer's account.,insufficient_funds
+pay_EJqzCN2fFr6w6u,cust_aVTTCPwdHn,299900,INR,1786271169,netbanking,emandate_nach,0,GATEWAY_ERROR,issuer_unavailable,Issuing bank server is not responding. Please try again after some time.,issuer_downtime
+pay_W3VcMZb5jC9A94,cust_2s22fwfPOd,499900,INR,1785654642,netbanking,emandate_nach,1,GATEWAY_ERROR,issuer_unavailable,Issuing bank server is not responding. Please try again after some time.,issuer_downtime
+pay_DioQaRY9AiexTg,cust_t2iVUi9iGa,99900,INR,1785670144,upi,upi_autopay,1,BAD_REQUEST_ERROR,card_verification_failed,Card verification failed.,expired_card
+pay_1fgUKx7tirfILL,cust_WQ0OsGFUsd,499900,INR,1784971562,netbanking,emandate_nach,0,BAD_REQUEST_ERROR,authentication_failed,3D secure authentication was not completed in time.,otp_timeout
+pay_i1JwQV7VbeqcdW,cust_FMFzRfHMrt,199900,INR,1786010777,card,card_mandate,0,BAD_REQUEST_ERROR,card_expired,The card has expired.,expired_card
+pay_T0dfACLtTThRRk,cust_7GWSkhWq2V,299900,INR,1787378759,card,card_mandate,0,GATEWAY_ERROR,issuer_unavailable,Issuing bank server is not responding. Please try again after some time.,issuer_downtime
+pay_Fd1kjV3PhTa1ac,cust_w5l7cXSOnp,499900,INR,1784828229,card,card_mandate,1,BAD_REQUEST_ERROR,insufficient_funds,Payment failed due to insufficient balance in the customer's account.,insufficient_funds
+pay_X87eCr0uIamIsM,cust_CKEVm3Vpaz,99900,INR,1786750486,upi,upi_autopay,1,BAD_REQUEST_ERROR,card_verification_failed,Card verification failed.,expired_card
+pay_0TgGoEd9Sf53GR,cust_x8ffiYeJA7,299900,INR,1786779632,upi,upi_autopay,0,BAD_REQUEST_ERROR,risk_check_failed,Payment blocked by risk engine. Escalate to manual review.,unknown
+pay_qemWKjkCzH7mtq,cust_hjQZRcZufp,499900,INR,1786422323,card,card_mandate,1,BAD_REQUEST_ERROR,mandate_revoked_by_customer,Customer revoked the standing instruction prior to this charge attempt.,mandate_revoked
+pay_IIfgXhdWnmyQ6f,cust_K4e9mOYf0Y,499900,INR,1787153303,card,card_mandate,0,GATEWAY_ERROR,issuer_unavailable,Issuing bank server is not responding. Please try again after some time.,issuer_downtime
+pay_xAv4rBjMMOE2Df,cust_xzNXp9HbxS,19900,INR,1786057615,card,card_mandate,0,BAD_REQUEST_ERROR,card_expired,The card has expired.,expired_card
+pay_tn3Wd9GV98gOqY,cust_4d9n0Xv00k,19900,INR,1785823539,upi,upi_autopay,1,BAD_REQUEST_ERROR,card_expired,The card has expired.,expired_card
+pay_6IIl92EtEfonGa,cust_4miS40ubK4,199900,INR,1785330173,netbanking,emandate_nach,1,SERVER_ERROR,payment_error,Transaction declined by acquiring bank. Contact your bank for more details.,unknown
+pay_Kuu8TBNEtRI3Mw,cust_PYxTslaRJ0,299900,INR,1785279315,netbanking,emandate_nach,1,BAD_REQUEST_ERROR,risk_check_failed,Payment blocked by risk engine. Escalate to manual review.,unknown
+pay_6iUo8k2fRN2Bqp,cust_epgaxT82Ex,29900,INR,1785905433,netbanking,emandate_nach,0,GATEWAY_ERROR,unmapped_decline,"NPCI_RESP_CODE_ZM: transaction not permitted, reason unspecified.",unknown
+pay_e0st7ekxTH3fKM,cust_Db6k3jgmlR,499900,INR,1785345790,upi,upi_autopay,1,GATEWAY_ERROR,unmapped_decline,"NPCI_RESP_CODE_ZM: transaction not permitted, reason unspecified.",unknown
+pay_0jwAsPLmbksf0t,cust_yEOfHl2wBq,999900,INR,1786178553,netbanking,emandate_nach,0,SERVER_ERROR,payment_failed,Transaction could not be completed due to a temporary issue.,issuer_downtime
+pay_YzUodyG7Q6Josy,cust_0cJGJ8j6B6,199900,INR,1786961174,upi,upi_autopay,0,BAD_REQUEST_ERROR,insufficient_funds,Payment failed due to insufficient balance in the customer's account.,insufficient_funds
+pay_Zp44eyyurC2WMG,cust_AzjKV65Igr,49900,INR,1785906060,upi,upi_autopay,0,BAD_REQUEST_ERROR,card_expired,The card has expired.,expired_card
+pay_riLRc3uoU53bYs,cust_rERg1i8BZq,49900,INR,1786223781,upi,upi_autopay,0,BAD_REQUEST_ERROR,authentication_failed,3D secure authentication was not completed in time.,otp_timeout
+pay_YFjtFi02blZZpC,cust_4RqZFNhbxK,199900,INR,1786929591,netbanking,emandate_nach,0,BAD_REQUEST_ERROR,insufficient_funds,Payment failed due to insufficient balance in the customer's account.,insufficient_funds
+pay_xkJ71OQqzbWVa4,cust_OLapXs7NAx,19900,INR,1786416073,card,card_mandate,0,BAD_REQUEST_ERROR,insufficient_funds,Payment failed due to insufficient balance in the customer's account.,insufficient_funds
+pay_a970IKrQDururO,cust_7OlGod1Yzt,29900,INR,1786989345,netbanking,emandate_nach,0,BAD_REQUEST_ERROR,authentication_failed,3D secure authentication was not completed in time.,otp_timeout
+pay_K9YvSQND6wskOI,cust_sDTSI463On,19900,INR,1786726927,card,card_mandate,0,SERVER_ERROR,gateway_timeout,The request to the issuer timed out.,issuer_downtime
+pay_ChdNJMDmhQGz1j,cust_9v939i1lfu,149900,INR,1786947443,card,card_mandate,0,BAD_REQUEST_ERROR,risk_check_failed,Payment blocked by risk engine. Escalate to manual review.,unknown
+pay_EVfMNz7xcmxatZ,cust_lPMpQvhxKk,49900,INR,1785166688,netbanking,emandate_nach,0,GATEWAY_ERROR,issuer_unavailable,Issuing bank server is not responding. Please try again after some time.,issuer_downtime
+pay_v3wl64zoTiTKkw,cust_Oc2pHd9POb,49900,INR,1785504658,netbanking,emandate_nach,0,BAD_REQUEST_ERROR,card_expired,The card has expired.,expired_card
+pay_sPPqLiZgShhgmm,cust_qGmRscEm5u,19900,INR,1787415321,upi,upi_autopay,2,BAD_REQUEST_ERROR,card_expired,The card has expired.,expired_card
+pay_eS4NC8qdY20wPA,cust_h03aiOu37q,999900,INR,1785422014,upi,upi_autopay,0,BAD_REQUEST_ERROR,mandate_cancelled,The e-mandate/UPI Autopay has been cancelled by the customer.,mandate_revoked
+pay_QDA2kiT80g4DJB,cust_LWL12T3DE3,299900,INR,1786204390,card,card_mandate,1,BAD_REQUEST_ERROR,insufficient_funds,Payment failed due to insufficient balance in the customer's account.,insufficient_funds
+pay_GQMATDPNjZ3Ma5,cust_FDEkUturFI,199900,INR,1786334711,netbanking,emandate_nach,0,BAD_REQUEST_ERROR,insufficient_funds,Payment failed due to insufficient balance in the customer's account.,insufficient_funds
+pay_t8UbzcIZX7N3IO,cust_CvZY0uVLSw,499900,INR,1786197038,card,card_mandate,1,BAD_REQUEST_ERROR,card_expired,The card has expired.,expired_card
+pay_xg3EYUzpmh0nZl,cust_uUcNPh3CKF,999900,INR,1784771813,netbanking,emandate_nach,1,BAD_REQUEST_ERROR,insufficient_funds,Payment failed due to insufficient balance in the customer's account.,insufficient_funds
+pay_QkYgOLt2zLQpyv,cust_sXiL2F0HtT,49900,INR,1785876254,netbanking,emandate_nach,0,BAD_REQUEST_ERROR,card_expired,The card has expired.,expired_card
+pay_FRthvDJPzU0r0Y,cust_GbjPmUjrp0,49900,INR,1785483818,netbanking,emandate_nach,0,BAD_REQUEST_ERROR,otp_timeout,OTP validation timed out.,otp_timeout
+pay_yFXRQcxzWQ7dUm,cust_11BnNRwKTm,999900,INR,1785407938,netbanking,emandate_nach,0,GATEWAY_ERROR,issuer_unavailable,Issuing bank server is not responding. Please try again after some time.,issuer_downtime
+pay_hcrqj0aC6c5LVM,cust_0sWIeRG7GW,999900,INR,1786936972,netbanking,emandate_nach,0,BAD_REQUEST_ERROR,otp_timeout,OTP validation timed out.,otp_timeout
+pay_s6MDIUOhvoN4pc,cust_2xXhpSbGVF,199900,INR,1785983184,card,card_mandate,0,SERVER_ERROR,gateway_timeout,The request to the issuer timed out.,issuer_downtime
+pay_8VHMnNnQZmZ2TA,cust_YeQbScelpe,49900,INR,1785142750,upi,upi_autopay,0,BAD_REQUEST_ERROR,otp_timeout,OTP validation timed out.,otp_timeout
+pay_PHNMUKRe5gWsfV,cust_ByODHiyXH7,299900,INR,1787037210,upi,upi_autopay,2,BAD_REQUEST_ERROR,card_expired,The card has expired.,expired_card
+pay_2icJyHfnTTn40i,cust_lMphPJdU9I,999900,INR,1785628388,upi,upi_autopay,1,BAD_REQUEST_ERROR,mandate_revoked_by_customer,Customer revoked the standing instruction prior to this charge attempt.,mandate_revoked
+pay_hOgM3tBMsKJwtA,cust_apnTB0iT2C,199900,INR,1786433151,card,card_mandate,0,SERVER_ERROR,gateway_timeout,The request to the issuer timed out.,issuer_downtime
+pay_mTMT30NYJVncq3,cust_HOjy3K1iFf,999900,INR,1786409804,upi,upi_autopay,0,BAD_REQUEST_ERROR,payment_declined,Transaction declined during authentication.,otp_timeout
+pay_Bl6O7TDwnEdwcm,cust_4wDCc8uRGZ,49900,INR,1785087649,netbanking,emandate_nach,0,GATEWAY_ERROR,unmapped_decline,"NPCI_RESP_CODE_ZM: transaction not permitted, reason unspecified.",unknown
+pay_Gx4Gv1EDLFikeN,cust_nlwShoYSDD,29900,INR,1786834005,netbanking,emandate_nach,1,BAD_REQUEST_ERROR,insufficient_funds,Payment failed due to insufficient balance in the customer's account.,insufficient_funds
+pay_cJdql7LIbSPrfB,cust_91kZLXYlOq,999900,INR,1785353727,upi,upi_autopay,0,BAD_REQUEST_ERROR,payment_declined,Transaction declined by issuing bank.,insufficient_funds
+pay_bG4QZLl3L2GUfO,cust_3Ha6QAA2RA,29900,INR,1784768797,upi,upi_autopay,0,BAD_REQUEST_ERROR,authentication_failed,3D secure authentication was not completed in time.,otp_timeout
+pay_pV4fLHpaUaGGxm,cust_XzgAKqHJL9,49900,INR,1786357851,card,card_mandate,1,BAD_REQUEST_ERROR,otp_timeout,OTP validation timed out.,otp_timeout
+pay_JWyi1hoW6gFWXM,cust_QdyNXZDLfq,149900,INR,1786457964,card,card_mandate,1,BAD_REQUEST_ERROR,card_expired,The card has expired.,expired_card
+pay_r7dVkEa05GmWFR,cust_MPwO8fryPz,999900,INR,1786841799,netbanking,emandate_nach,1,SERVER_ERROR,acquirer_error,Do not honour (code 05) -- no further detail provided by acquirer.,unknown
+pay_4v7rLm5Jqzges6,cust_X72YJR7IVU,999900,INR,1784772837,netbanking,emandate_nach,1,BAD_REQUEST_ERROR,risk_check_failed,Payment blocked by risk engine. Escalate to manual review.,unknown
+pay_eN9Pot7GaZpfPY,cust_e5Dv3q6Q4E,149900,INR,1786871411,upi,upi_autopay,1,SERVER_ERROR,acquirer_error,Do not honour (code 05) -- no further detail provided by acquirer.,unknown
+pay_jg5PPMVHcDME93,cust_1E94rnJdXD,199900,INR,1785943504,netbanking,emandate_nach,0,BAD_REQUEST_ERROR,insufficient_funds,Payment failed due to insufficient balance in the customer's account.,insufficient_funds
+pay_CQanKuLqIoDMwE,cust_nRx0rliJog,999900,INR,1786699319,netbanking,emandate_nach,1,BAD_REQUEST_ERROR,otp_timeout,OTP validation timed out.,otp_timeout
+pay_kE90GSWsIJyQdY,cust_DNBuwI5pbh,19900,INR,1785007154,card,card_mandate,0,BAD_REQUEST_ERROR,insufficient_funds,Payment failed due to insufficient balance in the customer's account.,insufficient_funds
+pay_PET3xrNikYuNJ0,cust_ekotsqNqB1,199900,INR,1786382393,card,card_mandate,2,BAD_REQUEST_ERROR,authentication_failed,3D secure authentication was not completed in time.,otp_timeout
+pay_P6Rekgd2IbyVfq,cust_jO2tprMiZb,99900,INR,1785560488,upi,upi_autopay,0,BAD_REQUEST_ERROR,card_expired,The card has expired.,expired_card
+pay_i6HKCU2ANH4Dof,cust_tzjaGVirHQ,499900,INR,1786066706,netbanking,emandate_nach,1,BAD_REQUEST_ERROR,card_expired,The card has expired.,expired_card
+pay_l2BpSOZneMGXMR,cust_qOGqleigCC,199900,INR,1785446774,netbanking,emandate_nach,0,BAD_REQUEST_ERROR,mandate_cancelled,The e-mandate/UPI Autopay has been cancelled by the customer.,mandate_revoked
+pay_rhBafanAWExRbe,cust_UjqyHl3pxa,29900,INR,1785264122,upi,upi_autopay,1,BAD_REQUEST_ERROR,insufficient_funds,Payment failed due to insufficient balance in the customer's account.,insufficient_funds
+pay_TfPmy76jTUIhDs,cust_wdP8oAaXKy,499900,INR,1786812889,upi,upi_autopay,1,BAD_REQUEST_ERROR,card_expired,The card has expired.,expired_card
+pay_jfM59MdNRXho8W,cust_UXBlQwi3EB,99900,INR,1786576375,upi,upi_autopay,0,BAD_REQUEST_ERROR,card_expired,The card has expired.,expired_card
+pay_jGBYHCWFT2MwMt,cust_d7YlQVjrzt,999900,INR,1787098522,card,card_mandate,0,BAD_REQUEST_ERROR,insufficient_funds,Payment failed due to insufficient balance in the customer's account.,insufficient_funds
+pay_glbNyEMKdnSa5O,cust_5ZDNwU3YXd,99900,INR,1785745464,upi,upi_autopay,1,GATEWAY_ERROR,unmapped_decline,"NPCI_RESP_CODE_ZM: transaction not permitted, reason unspecified.",unknown
+pay_goxlOJ6IIUVJPR,cust_AgXIFOHL53,29900,INR,1785909783,netbanking,emandate_nach,0,BAD_REQUEST_ERROR,payment_failed,The recurring payment instruction is no longer active.,mandate_revoked
+pay_InV5p7ByT8KG9s,cust_sn1bYQrII5,99900,INR,1787061297,netbanking,emandate_nach,0,BAD_REQUEST_ERROR,authentication_failed,3D secure authentication was not completed in time.,otp_timeout
+pay_Yfy4TSXkZQJ4Ks,cust_TJedVvYz11,149900,INR,1786727732,upi,upi_autopay,1,BAD_REQUEST_ERROR,insufficient_funds,Payment failed due to insufficient balance in the customer's account.,insufficient_funds
+pay_GtJuRjP98UJfAW,cust_juDUHqyARV,149900,INR,1786059895,upi,upi_autopay,0,BAD_REQUEST_ERROR,insufficient_funds,Payment failed due to insufficient balance in the customer's account.,insufficient_funds
+pay_qAQJgzwlvOVkvY,cust_XMB5oQjTfT,29900,INR,1786741097,upi,upi_autopay,1,BAD_REQUEST_ERROR,card_expired,The card has expired.,expired_card
+pay_DuTnHUIM9RPx4G,cust_pdmRqC6eOP,499900,INR,1784835211,card,card_mandate,0,BAD_REQUEST_ERROR,payment_failed,The recurring payment instruction is no longer active.,mandate_revoked
+pay_FS4ELfm7ISc5sE,cust_UbQws98rdp,299900,INR,1786378929,upi,upi_autopay,0,SERVER_ERROR,gateway_timeout,The request to the issuer timed out.,issuer_downtime
+pay_GQ2QzJAtLBiOKQ,cust_miQ34A4VOJ,299900,INR,1786949571,upi,upi_autopay,0,GATEWAY_ERROR,issuer_unavailable,Issuing bank server is not responding. Please try again after some time.,issuer_downtime
+pay_V2zzB535qWglVL,cust_qJooQwQDFL,19900,INR,1785443655,netbanking,emandate_nach,1,BAD_REQUEST_ERROR,otp_timeout,OTP validation timed out.,otp_timeout
+pay_z856nPmmk7BMQ1,cust_3AWLZSy6JH,19900,INR,1785607644,upi,upi_autopay,0,BAD_REQUEST_ERROR,card_verification_failed,Card verification failed.,expired_card
+pay_H8cyV7lB2Vrks4,cust_Q4COfFlK3H,999900,INR,1786333018,upi,upi_autopay,0,BAD_REQUEST_ERROR,card_expired,The card has expired.,expired_card
+pay_pQ4XShhBwGxXF6,cust_xxV4JOj1lS,29900,INR,1786261060,card,card_mandate,1,BAD_REQUEST_ERROR,card_expired,The card has expired.,expired_card
+pay_aVaEEYLEnOCBLa,cust_2rMYmldvjc,99900,INR,1785793085,upi,upi_autopay,2,BAD_REQUEST_ERROR,card_expired,The card has expired.,expired_card
+pay_LQKWkCJ5fswxeA,cust_IsiRrGGRLg,149900,INR,1785356661,upi,upi_autopay,0,BAD_REQUEST_ERROR,insufficient_funds,Payment failed due to insufficient balance in the customer's account.,insufficient_funds
+pay_qJM5METEY2osmh,cust_CXTmMzcvXn,199900,INR,1785665588,card,card_mandate,0,BAD_REQUEST_ERROR,authentication_failed,3D secure authentication was not completed in time.,otp_timeout
+pay_QvSMbkuuP4XODM,cust_3HuWzUZsSt,29900,INR,1785948230,upi,upi_autopay,1,BAD_REQUEST_ERROR,insufficient_funds,Payment failed due to insufficient balance in the customer's account.,insufficient_funds
+pay_rb8M0JyK1URtbz,cust_EoC6nsgWW4,49900,INR,1786150535,upi,upi_autopay,0,BAD_REQUEST_ERROR,mandate_revoked_by_customer,Customer revoked the standing instruction prior to this charge attempt.,mandate_revoked
+pay_tuVg8G9mcy1htc,cust_02u3gVUbVN,999900,INR,1786862714,netbanking,emandate_nach,0,BAD_REQUEST_ERROR,card_expired,The card has expired.,expired_card
+pay_jh7IgHIq6XJkt3,cust_Hdb4dxfyR3,49900,INR,1785607978,card,card_mandate,1,BAD_REQUEST_ERROR,card_expired,The card has expired.,expired_card
+pay_fXRgtNVD6i3pwl,cust_4u1uEegD0r,49900,INR,1786396878,card,card_mandate,0,GATEWAY_ERROR,issuer_unavailable,Issuing bank server is not responding. Please try again after some time.,issuer_downtime
+pay_OXHyzMH8xvYKWA,cust_WHoPe5JEKC,999900,INR,1785935098,card,card_mandate,0,BAD_REQUEST_ERROR,card_expired,The card has expired.,expired_card
+pay_QKYuNdniKUYUOC,cust_sMBm2sXQ46,29900,INR,1785477109,netbanking,emandate_nach,0,SERVER_ERROR,payment_error,Transaction declined by acquiring bank. Contact your bank for more details.,unknown
+pay_d38aI8grbAKMSz,cust_AnkiI0wzr2,149900,INR,1787057842,upi,upi_autopay,1,SERVER_ERROR,acquirer_error,Do not honour (code 05) -- no further detail provided by acquirer.,unknown
+pay_iX13R5MCAYxnAa,cust_ETSq5JccDw,29900,INR,1785806001,upi,upi_autopay,0,BAD_REQUEST_ERROR,insufficient_funds,Payment failed due to insufficient balance in the customer's account.,insufficient_funds
+pay_e3fDT7eNXtdvWD,cust_FDTA7Xrc5U,999900,INR,1785364883,card,card_mandate,1,BAD_REQUEST_ERROR,authentication_failed,3D secure authentication was not completed in time.,otp_timeout
+pay_rfF0rir1agkKjB,cust_YqREX1vfi5,19900,INR,1787015340,netbanking,emandate_nach,1,BAD_REQUEST_ERROR,card_expired,The card has expired.,expired_card
+pay_dqYdCDD65oQyqG,cust_ArXxtG7gGv,199900,INR,1785035848,upi,upi_autopay,1,BAD_REQUEST_ERROR,insufficient_funds,Payment failed due to insufficient balance in the customer's account.,insufficient_funds
+pay_CPoPVGQ9taaezG,cust_QvSpcMdK3n,299900,INR,1785703781,card,card_mandate,2,GATEWAY_ERROR,issuer_unavailable,Issuing bank server is not responding. Please try again after some time.,issuer_downtime
+pay_3RpC6N5rA4Vuke,cust_Wxud7qBE5L,49900,INR,1786911980,netbanking,emandate_nach,0,BAD_REQUEST_ERROR,insufficient_funds,Payment failed due to insufficient balance in the customer's account.,insufficient_funds
+pay_geJpB3jN5PqR4J,cust_F6EB0WWHa7,149900,INR,1785116990,card,card_mandate,0,BAD_REQUEST_ERROR,mandate_cancelled,The e-mandate/UPI Autopay has been cancelled by the customer.,mandate_revoked
+pay_yN7fH7eCVOkcxl,cust_R3NwfNTilS,149900,INR,1785835562,netbanking,emandate_nach,0,BAD_REQUEST_ERROR,risk_check_failed,Payment blocked by risk engine. Escalate to manual review.,unknown

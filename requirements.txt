@@ -1,0 +1,6 @@
+pandas
+razorpay
+streamlit
+pytest
+anthropic
+python-dotenv
