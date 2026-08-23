@@ -1,0 +1,115 @@
+{
+  "generated_at": 1787469473,
+  "batch": {
+    "completed": 9,
+    "total": 175,
+    "is_partial": true
+  },
+  "comparison": {
+    "real_recovered_rupees": 9316.1,
+    "baseline_recovered_rupees": 7196.1,
+    "delta_rupees": 2120.0,
+    "real_retry_attempts": 6,
+    "baseline_retry_attempts": 27
+  },
+  "cause_breakdown": [
+    {
+      "cause": "expired_card",
+      "cases": 3,
+      "total_amount_rupees": 11497.0
+    },
+    {
+      "cause": "issuer_downtime",
+      "cases": 3,
+      "total_amount_rupees": 597.0
+    },
+    {
+      "cause": "otp_timeout",
+      "cases": 3,
+      "total_amount_rupees": 11297.0
+    }
+  ],
+  "cases": [
+    {
+      "transaction_id": "pay_igTHKbfoLISRAB",
+      "cause": "otp_timeout",
+      "classification_path": "deterministic",
+      "amount_rupees": 999.0,
+      "execution_status": "executed",
+      "decision_action": "immediate_retry",
+      "audit_trail": "Transaction pay_igTHKbfoLISRAB (customer cust_r1VjArnVgx, ₹999.00)\nFailed at 11 Aug 2026, 05:19.\n\nClassification: otp_timeout (deterministic path)\n\nDecision: immediate_retry, scheduled for 11 Aug 2026, 08:00.\n\nExecution: EXECUTED -- created Razorpay payment link plink_TSuWEZlgQvBOBE."
+    },
+    {
+      "transaction_id": "pay_sM2wleOV911xCZ",
+      "cause": "otp_timeout",
+      "classification_path": "deterministic",
+      "amount_rupees": 9999.0,
+      "execution_status": "executed",
+      "decision_action": "immediate_retry",
+      "audit_trail": "Transaction pay_sM2wleOV911xCZ (customer cust_kwPRQeNHpC, ₹9,999.00)\nFailed at 13 Aug 2026, 20:12.\n\nClassification: otp_timeout (deterministic path)\n\nDecision: immediate_retry, scheduled for 13 Aug 2026, 20:12.\n\nExecution: EXECUTED -- created Razorpay payment link plink_TSuWH5OERzxN63."
+    },
+    {
+      "transaction_id": "pay_Xye4JSnE2NiiUH",
+      "cause": "issuer_downtime",
+      "classification_path": "deterministic",
+      "amount_rupees": 199.0,
+      "execution_status": "executed",
+      "decision_action": "single_retry",
+      "audit_trail": "Transaction pay_Xye4JSnE2NiiUH (customer cust_UAKw9iEU1j, ₹199.00)\nFailed at 16 Aug 2026, 19:29.\n\nClassification: issuer_downtime (deterministic path)\n\nDecision: single_retry, scheduled for 17 Aug 2026, 08:00.\n\nExecution: EXECUTED -- created Razorpay payment link plink_TSuWIztALJKrI9."
+    },
+    {
+      "transaction_id": "pay_Qh2UVvsjaSS8VF",
+      "cause": "issuer_downtime",
+      "classification_path": "deterministic",
+      "amount_rupees": 199.0,
+      "execution_status": "executed",
+      "decision_action": "single_retry",
+      "audit_trail": "Transaction pay_Qh2UVvsjaSS8VF (customer cust_gM0Fmxk754, ₹199.00)\nFailed at 03 Aug 2026, 06:26.\n\nClassification: issuer_downtime (deterministic path)\n\nDecision: single_retry, scheduled for 03 Aug 2026, 10:26.\n\nExecution: EXECUTED -- created Razorpay payment link plink_TSuWKwovssDm1n."
+    },
+    {
+      "transaction_id": "pay_oJeTY8HhO6kGL7",
+      "cause": "issuer_downtime",
+      "classification_path": "deterministic",
+      "amount_rupees": 199.0,
+      "execution_status": "executed",
+      "decision_action": "single_retry",
+      "audit_trail": "Transaction pay_oJeTY8HhO6kGL7 (customer cust_5UQSyPx3Bp, ₹199.00)\nFailed at 20 Aug 2026, 06:55.\n\nClassification: issuer_downtime (deterministic path)\n\nDecision: single_retry, scheduled for 20 Aug 2026, 10:55.\n\nExecution: EXECUTED -- created Razorpay payment link plink_TSuWMoVw7Uh4Ak."
+    },
+    {
+      "transaction_id": "pay_41eoPni6JDWYlg",
+      "cause": "otp_timeout",
+      "classification_path": "deterministic",
+      "amount_rupees": 299.0,
+      "execution_status": "failed",
+      "decision_action": "immediate_retry",
+      "audit_trail": "Transaction pay_41eoPni6JDWYlg (customer cust_AACTP9gyv1, ₹299.00)\nFailed at 15 Aug 2026, 10:44.\n\nClassification: otp_timeout (deterministic path)\n\nDecision: immediate_retry, scheduled for 15 Aug 2026, 10:44.\n\nExecution: FAILED -- Razorpay error: Too many requests"
+    },
+    {
+      "transaction_id": "pay_Y1gOHafUozD13k",
+      "cause": "expired_card",
+      "classification_path": "deterministic",
+      "amount_rupees": 4999.0,
+      "execution_status": "simulated",
+      "decision_action": "send_update_card_link",
+      "audit_trail": "Transaction pay_Y1gOHafUozD13k (customer cust_ay5WrRTWPE, ₹4,999.00)\nFailed at 16 Aug 2026, 07:44.\n\nClassification: expired_card (deterministic path)\n\nDecision: send_update_card_link, scheduled for 16 Aug 2026, 08:00.\n\nExecution: SIMULATED -- update-card notification would be sent (Razorpay has no notify-customer API)."
+    },
+    {
+      "transaction_id": "pay_F0j7elKPoh3pKM",
+      "cause": "expired_card",
+      "classification_path": "deterministic",
+      "amount_rupees": 4999.0,
+      "execution_status": "simulated",
+      "decision_action": "send_update_card_link",
+      "audit_trail": "Transaction pay_F0j7elKPoh3pKM (customer cust_zKG5mSoyPs, ₹4,999.00)\nFailed at 12 Aug 2026, 14:56.\n\nClassification: expired_card (deterministic path)\n\nDecision: send_update_card_link, scheduled for 12 Aug 2026, 14:56.\n\nExecution: SIMULATED -- update-card notification would be sent (Razorpay has no notify-customer API)."
+    },
+    {
+      "transaction_id": "pay_iveprBHs8YGPI5",
+      "cause": "expired_card",
+      "classification_path": "deterministic",
+      "amount_rupees": 1499.0,
+      "execution_status": "simulated",
+      "decision_action": "send_update_card_link",
+      "audit_trail": "Transaction pay_iveprBHs8YGPI5 (customer cust_g2q3UjrnvQ, ₹1,499.00)\nFailed at 26 Jul 2026, 08:24.\n\nClassification: expired_card (deterministic path)\n\nDecision: send_update_card_link, scheduled for 26 Jul 2026, 08:24.\n\nExecution: SIMULATED -- update-card notification would be sent (Razorpay has no notify-customer API)."
+    }
+  ]
+}
