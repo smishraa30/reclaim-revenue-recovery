@@ -137,3 +137,37 @@ problem entirely. Confirmed against Streamlit's own source
 (`web/bootstrap.py`) rather than guessed, then fixed with an explicit
 repo-root insertion at the top of `dashboard/app.py`. A deprecated
 `use_container_width` argument was replaced at the same time.
+
+---
+
+### Day 6 — A successful run reporting itself as a failure
+
+**Symptom.** `python -m metrics.update_readme_metrics` printed a traceback
+and exited 1:
+
+```
+UnicodeEncodeError: 'charmap' codec can't encode character '₹'
+in position 186: character maps to <undefined>
+```
+
+**Root cause.** Nothing was actually broken about the update. `README.md`
+is opened with `encoding="utf-8"` and had already been written correctly
+before anything failed. The crash came afterwards, from the script echoing
+the same block back to the terminal: a Windows console defaults to cp1252,
+which has no code point for `₹` (U+20B9). So the file on disk was right
+and the exit code said the run had failed — the worst combination, because
+the obvious reaction is to distrust the numbers and re-run.
+
+**Fix.** `sys.stdout.reconfigure(encoding="utf-8", errors="replace")` in
+the script's `__main__` block, so the reporting channel can carry the same
+characters the file already holds. It is a no-op where stdout already
+handles UTF-8, so nothing changes on Linux or macOS.
+
+**Test.** The bug lived in `__main__`, which no in-process test of
+`update_readme()` would ever execute, so `tests/test_update_readme_metrics.py`
+runs the module as a real subprocess with `PYTHONIOENCODING=cp1252` and
+asserts the exit code is 0 — no stdout mocking involved. It works against a
+`tmp_path` copy of the README and data files, so the suite never rewrites
+the repository's own README. Verified to fail when the fix is reverted, not
+merely to pass with it: a regression test nobody has watched fail is only a
+guess that it works.
