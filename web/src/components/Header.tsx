@@ -11,7 +11,7 @@ interface Props {
  */
 export function Header({ batch }: Props) {
   const { completed, total, is_partial } = batch
-  const label = `${completed} of ${total} cases -- ${is_partial ? 'full batch pending' : 'complete'}`
+  const label = `${completed} of ${total} cases – ${is_partial ? 'full batch pending' : 'complete'}`
 
   const pill = is_partial
     ? 'bg-amber-100 text-amber-800 border-amber-300 dark:bg-amber-950 dark:text-amber-300 dark:border-amber-800'
