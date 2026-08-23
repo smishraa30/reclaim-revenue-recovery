@@ -47,7 +47,7 @@ flowchart TD
     OUT["src/outcomes.py<br/>pre-registered probabilities"]
     BASE["src/baseline.py<br/>blind 3x retry, no diagnosis"]
     CMP["metrics/run_comparison.py<br/>real policy vs. naive baseline"]
-    NUM["headline numbers<br/>recovered rupees + attempts used"]
+    NUM["headline numbers<br/>expected recovery (simulated) + attempts used"]
     DASH["dashboard/app.py<br/>Streamlit: totals, cause breakdown,<br/>per-case audit trail"]
 
     DB --> CMP
@@ -69,7 +69,7 @@ flowchart TD
 | `src/audit.py` | The audit trail. One SQLite row per `transaction_id`, upserted per stage, so a re-run can never double-act or lose a prior outcome. |
 | `src/outcomes.py` | Fixed, pre-registered recovery probabilities per cause+action. Set before results were seen; not tuned afterward. |
 | `src/baseline.py` | The naive comparison policy: retry everything blindly, 3×, same day, no diagnosis. Scored with the same outcome model as the real policy. |
-| `metrics/run_comparison.py` | Runs both policies over the identical transaction IDs and reports recovered ₹ and attempts used for each, plus the delta. |
+| `metrics/run_comparison.py` | Runs both policies over the identical transaction IDs and reports expected ₹ recovery (simulated, per `src/outcomes.py`) and attempts used for each, plus the delta. |
 | `dashboard/app.py` | Streamlit view over `data/audit.db`: headline comparison, breakdown by cause, and a searchable per-case audit trail. |
 
 ## Key design decisions

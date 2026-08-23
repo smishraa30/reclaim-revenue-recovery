@@ -2,9 +2,12 @@
 
 Run with: streamlit run dashboard/app.py
 
-Shows the recovered-₹ comparison (real policy vs. naive baseline), a
+Shows the expected-recovery comparison (real policy vs. naive baseline), a
 breakdown by cause class, and a searchable view of individual case audit
-trails. The "N of TOTAL cases" label is computed from the actual row
+trails. The ₹ figures are *expected* recovery under src/outcomes.py's
+pre-registered probability model, not observed cash -- labeled
+"(simulated)" everywhere they are shown. The "N of TOTAL cases" label is
+computed from the actual row
 counts every time this runs -- never hardcoded -- so it keeps working
 unchanged once the full 175-case batch has run.
 """
@@ -41,14 +44,14 @@ if audit_df.empty:
     st.info("No cases recorded yet. Run `python -m src.run_batch` first.")
     st.stop()
 
-# -- Recovered-Rs comparison --------------------------------------------
+# -- Expected-recovery comparison ------------------------------------------
 
 comparison = compute_comparison()
 
 col1, col2, col3 = st.columns(3)
-col1.metric("Real policy recovered", f"Rs {comparison.real_recovered_rupees:,.2f}")
-col2.metric("Naive baseline recovered", f"Rs {comparison.baseline_recovered_rupees:,.2f}")
-col3.metric("Delta (real - baseline)", f"Rs {comparison.delta_rupees:,.2f}")
+col1.metric("Real policy expected recovery (simulated)", f"Rs {comparison.real_recovered_rupees:,.2f}")
+col2.metric("Naive baseline expected recovery (simulated)", f"Rs {comparison.baseline_recovered_rupees:,.2f}")
+col3.metric("Delta (real - baseline, simulated)", f"Rs {comparison.delta_rupees:,.2f}")
 
 col4, col5 = st.columns(2)
 col4.metric("Real policy retry attempts", comparison.real_retry_attempts)

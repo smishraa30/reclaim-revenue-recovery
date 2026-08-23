@@ -11,6 +11,8 @@ It rewrites only the region between the RESULTS markers in README.md and
 leaves the rest of the file alone.
 """
 
+import sys
+
 import pandas as pd
 
 from metrics.run_comparison import SYNTHETIC_BATCH_CSV, compute_comparison
@@ -45,7 +47,10 @@ def build_results_block(db_path=audit.DEFAULT_DB_PATH, csv_path=SYNTHETIC_BATCH_
         "",
         "| Metric | Real policy | Naive baseline |",
         "|---|---:|---:|",
-        f"| Recovered | ₹{result.real_recovered_rupees:,.2f} | ₹{result.baseline_recovered_rupees:,.2f} |",
+        (
+            f"| Expected recovery (simulated) | ₹{result.real_recovered_rupees:,.2f} "
+            f"| ₹{result.baseline_recovered_rupees:,.2f} |"
+        ),
         f"| Retry attempts used | {result.real_retry_attempts} | {result.baseline_retry_attempts} |",
         "",
         f"**Delta: ₹{result.delta_rupees:,.2f}** "
@@ -90,4 +95,9 @@ def update_readme(readme_path=README_PATH, **kwargs):
 
 
 if __name__ == "__main__":
+    # README.md is always written as UTF-8, but a Windows console defaults to
+    # cp1252, which cannot encode the rupee sign -- echoing the block back
+    # would raise UnicodeEncodeError and exit 1 on an otherwise successful
+    # update. Force UTF-8 on stdout so the exit code reflects the real result.
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     print(update_readme())

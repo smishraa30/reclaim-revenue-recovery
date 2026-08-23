@@ -8,8 +8,11 @@ after record_classification() never clobbers the classification columns,
 and a duplicate-execution skip never overwrites a real first-run outcome
 (see the dedicated duplicate_skip_count/last_duplicate_skip_at columns).
 
-data/audit.db itself is a generated artifact (gitignored) -- export_audit_csv()
-produces the committable, human-readable data/audit_trail.csv.
+data/audit.db is a generated artifact, but it IS committed -- as a fixture,
+so a fresh clone with no API keys can still run the dashboard against real
+recorded output. It contains only synthetic cases. export_audit_csv() also
+writes data/audit_trail.csv, the human-readable copy a judge can open
+without a SQLite tool.
 """
 
 import sqlite3

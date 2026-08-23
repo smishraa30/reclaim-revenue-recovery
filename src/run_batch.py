@@ -7,8 +7,10 @@ wasted Anthropic-API calls on the LLM-fallback cases) -- execute() also
 re-checks idempotency itself regardless, per CLAUDE.md's "idempotency check
 before every execute step."
 
-data/audit.db is a generated artifact (gitignored); this script exports the
-committable, human-readable data/audit_trail.csv at the end of the run.
+Both output files are committed: data/audit.db (the fixture that lets the
+dashboard run without API keys) and the human-readable data/audit_trail.csv
+this script exports at the end of the run. Re-running therefore shows up as
+a change to tracked files -- that is expected, not a mistake.
 """
 
 import time

@@ -4,6 +4,10 @@ __pycache__/
 venv/
 .venv/
 env/
-data/audit.db
+# data/audit.db is deliberately NOT ignored: it is committed as a fixture so
+# the dashboard runs on a fresh clone with no API keys. It holds only
+# synthetic cases (fake transaction_ids/customer_ids from
+# data/synthetic_batch.csv) plus Razorpay *test-mode* payment-link ids.
+# Consequence: re-running src/run_batch.py modifies a tracked file.
 .pytest_cache/
 .ruff_cache/

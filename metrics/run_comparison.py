@@ -1,6 +1,13 @@
 """Compare the real policy against the naive baseline across the identical
-batch (same transaction_ids), and report the headline numbers: total ₹
-recovered under each, the delta, and total retry attempts used by each.
+batch (same transaction_ids), and report the headline numbers: total
+*expected* ₹ recovery under each, the delta, and total retry attempts used
+by each.
+
+"Expected recovery" is a simulated figure, not observed cash: it is the
+case amount weighted by src/outcomes.py's pre-registered probability for
+that cause+action. Razorpay test mode has no real customers to actually
+pay, so every ₹ figure this module produces is labeled "(simulated)"
+wherever it surfaces.
 
 Scoped to whatever transaction_ids currently exist in the audit trail --
 NOT the full data/synthetic_batch.csv row count. This is deliberate: on a
@@ -89,9 +96,10 @@ def compute_comparison(db_path=audit.DEFAULT_DB_PATH, csv_path=SYNTHETIC_BATCH_C
 
 def _print_report(result):
     print(f"Cases evaluated: {result.case_count}")
-    print(f"Real policy recovered:   Rs {result.real_recovered_rupees:,.2f}")
-    print(f"Naive baseline recovered: Rs {result.baseline_recovered_rupees:,.2f}")
-    print(f"Delta (real - baseline): Rs {result.delta_rupees:,.2f}")
+    print("Expected recovery (simulated -- see src/outcomes.py):")
+    print(f"  Real policy:    Rs {result.real_recovered_rupees:,.2f}")
+    print(f"  Naive baseline: Rs {result.baseline_recovered_rupees:,.2f}")
+    print(f"  Delta (real - baseline): Rs {result.delta_rupees:,.2f}")
     print(f"Real policy retry attempts used:   {result.real_retry_attempts}")
     print(f"Naive baseline retry attempts used: {result.baseline_retry_attempts}")
 

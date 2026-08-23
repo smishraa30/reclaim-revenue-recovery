@@ -16,7 +16,7 @@ recovery actions are executed live against Razorpay's real test-mode APIs.
 
 | Metric | Real policy | Naive baseline |
 |---|---:|---:|
-| Recovered | ₹9,316.10 | ₹7,196.10 |
+| Expected recovery (simulated) | ₹9,316.10 | ₹7,196.10 |
 | Retry attempts used | 6 | 27 |
 
 **Delta: ₹2,120.00** (6 retry attempts vs. 27 — 21 fewer).
@@ -101,14 +101,27 @@ streamlit run dashboard/app.py
 pytest
 ```
 
+**No API keys?** The committed fixture database lets the dashboard run
+immediately — `streamlit run dashboard/app.py` and
+`python -m metrics.run_comparison` both work straight after a clone, with
+no `.env` and no keys. `data/audit.db` is committed for exactly that
+reason; it holds only synthetic cases. Steps 1–2 above are the only ones
+that need credentials.
+
 `src/run_batch.py` is safe to re-run: already-executed cases are skipped
 via the audit trail, so a re-run never double-charges or duplicates
-Razorpay calls.
+Razorpay calls. It does rewrite the committed `data/audit.db` fixture, so
+expect a tracked-file change after a run.
 
 ## Known limitations
 
 Stated plainly rather than glossed over:
 
+- **Creating a payment link is not confirmed revenue.** An `executed` case
+  means the agent successfully created a Razorpay test-mode payment link —
+  nothing more. No customer opened it, and no money moved. Every ₹ figure
+  in this repo is labeled *expected recovery (simulated)* for that reason;
+  none of it is collected cash.
 - **Outcome probabilities are a simulation.** Razorpay test mode has no
   real customers, so "did this action actually recover the payment" can't
   be observed. `src/outcomes.py` holds a fixed, pre-registered probability
