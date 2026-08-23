@@ -171,3 +171,31 @@ asserts the exit code is 0 — no stdout mocking involved. It works against a
 the repository's own README. Verified to fail when the fix is reverted, not
 merely to pass with it: a regression test nobody has watched fail is only a
 guess that it works.
+
+---
+
+### Day 6 — The React view exports a JSON file instead of serving an API
+
+The obvious way to put a polished frontend on a Python pipeline is a small
+Flask or FastAPI server the React app calls. That was rejected on purpose,
+this close to submission.
+
+A live API adds a second process that has to be running for the demo to
+work at all: another port, CORS configuration, a startup ordering problem
+between server and frontend, and a new way for the video recording — or a
+judge's clone — to fail for reasons that have nothing to do with the
+recovery logic being demonstrated. None of it would show off anything the
+pipeline does; it is pure surface area.
+
+Instead `metrics/export_dashboard_data.py` writes a static snapshot to
+`web/public/data/dashboard.json`, committed alongside `data/audit.db`, and
+the frontend fetches that file. `npm install && npm run dev` is the entire
+setup, with no Python running and no keys. The script reuses
+`compute_comparison()` and `audit.load_dataframe()` rather than
+recalculating anything, so the polished view cannot drift from the numbers
+the README and the Streamlit dashboard report.
+
+The honest cost: the frontend is only as current as the last export, so
+regenerating is a manual step after each batch run. That is a fair trade
+for removing a whole class of live-demo failure, and it is documented next
+to the run command in the README rather than left to be discovered.

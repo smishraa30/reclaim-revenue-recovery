@@ -113,6 +113,40 @@ via the audit trail, so a re-run never double-charges or duplicates
 Razorpay calls. It does rewrite the committed `data/audit.db` fixture, so
 expect a tracked-file change after a run.
 
+## The polished view (React)
+
+A Vite + React + TypeScript + Tailwind frontend lives in `web/` — a
+demo-facing view over the same audit trail. It is purely additive: the
+pipeline and the Streamlit dashboard are unchanged and still work on their
+own.
+
+```bash
+cd web
+npm install
+npm run dev
+```
+
+Regenerate the data snapshot from the repository root after any batch run:
+
+```bash
+python -m metrics.export_dashboard_data
+```
+
+**This reads a static JSON snapshot, not a live API.**
+`metrics/export_dashboard_data.py` writes `web/public/data/dashboard.json`
+and the frontend fetches that file. Deliberate: there is no server to run,
+no port to configure, and no Python process needed to view the dashboard —
+anyone cloning the repo can `npm install && npm run dev` and see real
+recorded data immediately, with no backend infrastructure to stand up. The
+trade-off is that the figures are only as fresh as the last export, which is
+why the regenerate command sits directly above.
+
+The snapshot reuses `compute_comparison()` and `audit.load_dataframe()` —
+the same functions behind the Streamlit dashboard and the README numbers —
+so the polished view cannot quietly disagree with the rest of the project.
+It is committed, like `data/audit.db`, so the frontend works on a fresh
+clone with no keys and no Python run.
+
 ## Known limitations
 
 Stated plainly rather than glossed over:

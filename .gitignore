@@ -11,3 +11,9 @@ env/
 # Consequence: re-running src/run_batch.py modifies a tracked file.
 .pytest_cache/
 .ruff_cache/
+
+# Frontend build artifacts. web/public/data/dashboard.json is NOT ignored --
+# it is committed alongside data/audit.db so the polished view works on a
+# fresh clone with no Python run and no API keys.
+node_modules/
+web/dist/
